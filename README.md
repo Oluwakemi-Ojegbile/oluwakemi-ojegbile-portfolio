@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Oluwakemi Ojegbile · Portfolio
 
-## Getting Started
+Premium portfolio for **Senior Frontend Engineer & Team Lead** roles, built with **Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and next-themes**.
 
-First, run the development server:
+The site is optimised for remote-friendly SaaS and Fintech recruiters and hiring managers.
+
+## Tech stack
+
+- **Framework**: Next.js (App Router, TypeScript)
+- **Styling**: Tailwind CSS v4, custom design tokens, CSS utilities
+- **Animations**: Framer Motion (subtle scroll reveals)
+- **Theming**: next-themes (dark mode default, light mode toggle)
+- **Tooling**: ESLint, TypeScript, Yarn
+
+## Local development
+
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the dev server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+yarn dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open `http://localhost:3000` in your browser.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/layout.tsx` – global layout, fonts, theme provider, SEO metadata
+- `app/page.tsx` – home page composition (all sections assembled here)
+- `app/globals.css` – Tailwind setup, design tokens, global layout styles
+- `components/layout` – `header` (sticky navbar) and `footer`
+- `components/sections` – hero, about, impact, projects, principles, tech stack, testimonials, contact
+- `components/ui` – shared primitives (buttons, badges, titles, pills, tech tags)
+- `components/section.tsx` – scroll-reveal wrapper using Framer Motion
+- `components/theme-provider.tsx` – wraps the app with `next-themes`
+- `components/theme-toggle.tsx` – accessible dark/light mode toggle
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment (Vercel recommended)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this project to a GitHub repository.
+2. Go to Vercel and create a new project from that repo.
+3. When prompted, keep the defaults:
+   - **Framework**: Next.js
+   - **Build command**: `yarn build`
+   - **Install command**: `yarn`
+   - **Output directory**: `.next`
+4. Deploy. Subsequent pushes to `main` (or your chosen branch) will auto-deploy.
 
-## Deploy on Vercel
+Update `metadataBase` in `app/layout.tsx` to match your live domain for best SEO and social previews.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## SEO & performance
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Title, description, Open Graph and Twitter metadata are configured in `app/layout.tsx`.
+- Dark-first colour palette with strong contrast to support WCAG 2.1 AA.
+- Smooth scrolling, reduced layout shift, and lightweight, targeted animations.
+- No external UI frameworks; custom components tuned for this portfolio only.
+
+## Customisation
+
+- **Resume**: Replace `public/Oluwakemi-Ojegbile-Resume.pdf` with your latest résumé (or adjust the path in `contact-section.tsx`).
+- **Case studies**: Edit the content in `components/sections/projects-section.tsx` to add more detail or new projects.
+- **Testimonials**: Update placeholders in `components/sections/testimonials-section.tsx` with real quotes and names as you obtain permission.
+
