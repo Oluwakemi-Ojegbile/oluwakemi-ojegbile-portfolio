@@ -32,22 +32,22 @@ export function AboutSection() {
             </SectionSubcopy>
             <SectionSubcopy className="mt-4">
               I also partner directly with individuals and small businesses to
-              plan, design, and build personal websites and marketing sites, from
-              the first content outline through to launch, so your online presence
-              feels as intentional as your product.
+              plan, design, and build personal websites and marketing sites,
+              from the first content outline through to launch, so your online
+              presence feels as intentional as your product.
             </SectionSubcopy>
           </div>
 
           <div className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/40 p-5 text-sm text-slate-200 shadow-[0_18px_45px_rgba(15,23,42,0.9)]">
             <div className="flex items-center gap-3">
               <div className="relative h-12 w-12 overflow-hidden rounded-2xl border border-indigo-500/60 bg-slate-900/80 float-slow-sm">
-                <Image
-                  src="/oluwakemi-portrait-hero.png"
-                  alt="Oluwakemi Ojegbile"
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
+<Image
+  src="https://res.cloudinary.com/dygu2s48r/image/upload/c_fill,h_200,w_200/WhatsApp_Image_2026-03-04_at_15.13.49_c3bw8z.jpg"
+  alt="Oluwakemi Ojegbile"
+  fill
+  sizes="48px"
+  className="object-cover"
+/>
               </div>
               <div>
                 <p className="text-sm font-semibold text-foreground">
@@ -100,4 +100,3 @@ export function AboutSection() {
     </Section>
   );
 }
-

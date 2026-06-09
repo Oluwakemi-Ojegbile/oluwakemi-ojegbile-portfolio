@@ -138,14 +138,14 @@ export function HeroSection() {
               <div className="portrait-glow" />
               <div className="hero-portrait-ring" />
               <div className="relative h-36 w-36 overflow-hidden rounded-3xl border border-indigo-500/50 bg-slate-900/80 float-slow shadow-[0_20px_50px_rgba(15,23,42,0.85)] sm:h-40 sm:w-40 md:h-44 md:w-44">
-                <Image
-                  src="/oluwakemi-portrait-hero.png"
-                  alt="Portrait of Oluwakemi Ojegbile"
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 176px, 144px"
-                  className="object-cover"
-                />
+<Image
+  src="https://res.cloudinary.com/dygu2s48r/image/upload/c_fill,h_200,w_200/WhatsApp_Image_2026-03-04_at_15.13.49_c3bw8z.jpg"
+  alt="Portrait of Oluwakemi Ojegbile"
+  fill
+  priority
+  sizes="(min-width: 768px) 176px, 144px"
+  className="object-cover"
+/>
               </div>
             </motion.div>
 
