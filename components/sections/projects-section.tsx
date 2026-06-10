@@ -1,7 +1,9 @@
 "use client";
 import { Section } from "@/components/section";
+import { useEffect, useState } from "react";
 import {
   Badge,
+  Modal,
   SectionEyebrow,
   SectionSubcopy,
   SectionTitle,
@@ -80,116 +82,129 @@ const PROJECTS: Project[] = [
       "Improved engagement across key journeys and reduced support friction, while upholding accessibility and privacy expectations.",
     tech: ["React", "TypeScript", "Tailwind CSS", "REST APIs"],
   },
-  // {
-  //   name: "AI Directory Admin",
-  //   domain: "Admin Dashboard for AI Directory Platform",
-  //   problem:
-  //     "Need to manage AI tools, users, sellers, and platform operations including tool listings, user management, marketplace, reviews, and admin controls.",
-  //   solution:
-  //     "Built a comprehensive admin dashboard with tool management, user profiles, seller dashboard, role-based access control, audit logging, and settings management for the AI Directory platform.",
-  //   architecture:
-  //     "React 18 with TypeScript, Vite, Tailwind CSS, React Router, Redux Toolkit for state management, and RTK Query for data fetching and caching.",
-  //   performance:
-  //     "Utilized RTK Query for efficient data fetching and caching, optimized database queries, and implemented lazy loading for non-critical views to maintain responsiveness.",
-  //   outcome:
-  //     "Enabled efficient platform management including tool listings oversight, user engagement tracking, marketplace operations control, and administrative functions with role-based access and audit trails.",
-  //   tech: [
-  //     "React",
-  //     "TypeScript",
-  //     "Vite",
-  //     "Tailwind CSS",
-  //     "React Router",
-  //     "Redux Toolkit",
-  //     "RTK Query",
-  //   ],
-  // },
-  // {
-  //   name: "AI Directory Users",
-  //   domain: "AI Tools Discovery and Marketplace",
-  //   problem:
-  //     "Users needed an easy way to discover the right AI tools, while sellers needed a platform to sell AI products, prompts, materials, and templates.",
-  //   solution:
-  //     "Developed a React + TypeScript + Vite + RTK Query platform enabling users to search and discover AI tools, and sellers to list and sell AI products, prompts, materials, and templates.",
-  //   architecture:
-  //     "React 18 with TypeScript, Vite build tool, Tailwind CSS for styling, and RTK Query for data fetching and state management.",
-  //   performance:
-  //     "Leveraged Vite's fast build times and RTK Query's caching mechanisms for efficient data fetching and optimal user experience.",
-  //   outcome:
-  //     "Created a functional platform for AI tool discovery and marketplace transactions, facilitating connections between AI tool seekers and providers.",
-  //   tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "RTK Query"],
-  // },
-  // {
-  //   name: "Mofi Admin",
-  //   domain: "Admin Dashboard Template",
-  //   problem:
-  //     "Need for a modern admin dashboard template built with React and TypeScript, featuring specific tools for API interception, styling, and testing.",
-  //   solution:
-  //     "Created a REACT-TYPESCRIPT-TEMPLATE admin dashboard using React 18.3.1, React Router Dom for routing, Axios for API interception, TailwindCSS for styling, and MSW for API mocking in tests.",
-  //   architecture:
-  //     "Bootstrapped with Create React App, utilizing Axios for API request/response interception, TailwindCSS for utility-first styling, and MSW (Mock Service Worker) for mocking API calls during testing.",
-  //   performance:
-  //     "Implemented efficient API interception with Axios and optimized styling with TailwindCSS for rapid UI development and testing.",
-  //   outcome:
-  //     "Delivered a clean, maintainable admin dashboard template with modern React practices, type safety, and comprehensive testing capabilities.",
-  //   tech: [
-  //     "React",
-  //     "TypeScript",
-  //     "React Router Dom",
-  //     "Axios",
-  //     "TailwindCSS",
-  //     "MSW",
-  //   ],
-  // },
-  // {
-  //   name: "Stitchhouse",
-  //   domain: "E-commerce Platform",
-  //   problem:
-  //     "Need for a full-featured e-commerce platform with admin, seller, and user functionalities, built with modern React ecosystem tools.",
-  //   solution:
-  //     "Developed a comprehensive e-commerce platform featuring React, TypeScript, VITE, React Query, React Hook Form, Zod, and Tailwind CSS, with separate modules for admin, seller, and user features.",
-  //   architecture:
-  //     "Modular architecture with features separated into admin, seller, user, and shared modules; Zustand for state management; reusable UI components, hooks, utilities, and validation schemas using Zod.",
-  //   performance:
-  //     "Utilized React Query for efficient server state management, React Hook Form for performant form handling, and Vite for fast development builds.",
-  //   outcome:
-  //     "Built a scalable e-commerce platform with distinct admin, seller, and user experiences, featuring robust form validation, efficient data fetching, and modern UI/UX.",
-  //   tech: [
-  //     "React",
-  //     "TypeScript",
-  //     "VITE",
-  //     "React Query",
-  //     "React Hook Form",
-  //     "Zod",
-  //     "Tailwind CSS",
-  //   ],
-  // },
-  // {
-  //   name: "HRMS - Human Resource Management System",
-  //   domain: "Human Resource Management",
-  //   problem:
-  //     "Organizations needed a comprehensive system to manage employee information, roles and permissions, leave requests, department management, and other HR functions.",
-  //   solution:
-  //     "Developed a Human Resource Management System (HRMS) with multi-step forms, role-based access control, employee and department management, authentication hooks, responsive UI components, and backend API integration.",
-  //   architecture:
-  //     "React with TypeScript, Redux Toolkit for state management, Tailwind CSS for styling, Tanstack React Query for data fetching, Vite for build tooling, Jest for testing, and Motion for animations.",
-  //   performance:
-  //     "Leveraged Redux Toolkit for efficient state updates, Tanstack React Query for optimized data fetching and caching, and Vite for rapid development cycles.",
-  //   outcome:
-  //     "Delivered a complete HRM system enabling organizations to efficiently manage employee lifecycles, access controls, time-off requests, and department structures with a responsive interface.",
-  //   tech: [
-  //     "React",
-  //     "TypeScript",
-  //     "Redux Toolkit",
-  //     "Tailwind CSS",
-  //     "Tanstack React Query",
-  //     "Vite",
-  //     "Jest",
-  //     "Motion",
-  //   ],
-  // },
+  {
+    name: "AI Directory Admin",
+    domain: "Admin Dashboard for AI Directory Platform",
+    problem:
+      "Need to manage AI tools, users, sellers, and platform operations including tool listings, user management, marketplace, reviews, and admin controls.",
+    solution:
+      "Built a comprehensive admin dashboard with tool management, user profiles, seller dashboard, role-based access control, audit logging, and settings management for the AI Directory platform.",
+    architecture:
+      "React 18 with TypeScript, Vite, Tailwind CSS, React Router, Redux Toolkit for state management, and RTK Query for data fetching and caching.",
+    performance:
+      "Utilized RTK Query for efficient data fetching and caching, optimized database queries, and implemented lazy loading for non-critical views to maintain responsiveness.",
+    outcome:
+      "Enabled efficient platform management including tool listings oversight, user engagement tracking, marketplace operations control, and administrative functions with role-based access and audit trails.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Redux Toolkit",
+      "RTK Query",
+    ],
+  },
+  {
+    name: "AI Directory Users",
+    domain: "AI Tools Discovery and Marketplace",
+    problem:
+      "Users needed an easy way to discover the right AI tools, while sellers needed a platform to sell AI products, prompts, materials, and templates.",
+    solution:
+      "Developed a React + TypeScript + Vite + RTK Query platform enabling users to search and discover AI tools, and sellers to list and sell AI products, prompts, materials, and templates.",
+    architecture:
+      "React 18 with TypeScript, Vite build tool, Tailwind CSS for styling, and RTK Query for data fetching and state management.",
+    performance:
+      "Leveraged Vite's fast build times and RTK Query's caching mechanisms for efficient data fetching and optimal user experience.",
+    outcome:
+      "Created a functional platform for AI tool discovery and marketplace transactions, facilitating connections between AI tool seekers and providers.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "RTK Query"],
+  },
+  {
+    name: "Mofi Admin",
+    domain: "Admin Dashboard Template",
+    problem:
+      "Need for a modern admin dashboard template built with React and TypeScript, featuring specific tools for API interception, styling, and testing.",
+    solution:
+      "Created a REACT-TYPESCRIPT-TEMPLATE admin dashboard using React 18.3.1, React Router Dom for routing, Axios for API interception, TailwindCSS for styling, and MSW for API mocking in tests.",
+    architecture:
+      "Bootstrapped with Create React App, utilizing Axios for API request/response interception, TailwindCSS for utility-first styling, and MSW (Mock Service Worker) for mocking API calls during testing.",
+    performance:
+      "Implemented efficient API interception with Axios and optimized styling with TailwindCSS for rapid UI development and testing.",
+    outcome:
+      "Delivered a clean, maintainable admin dashboard template with modern React practices, type safety, and comprehensive testing capabilities.",
+    tech: [
+      "React",
+      "TypeScript",
+      "React Router Dom",
+      "Axios",
+      "TailwindCSS",
+      "MSW",
+    ],
+  },
+  {
+    name: "Stitchhouse",
+    domain: "E-commerce Platform",
+    problem:
+      "Need for a full-featured e-commerce platform with admin, seller, and user functionalities, built with modern React ecosystem tools.",
+    solution:
+      "Developed a comprehensive e-commerce platform featuring React, TypeScript, VITE, React Query, React Hook Form, Zod, and Tailwind CSS, with separate modules for admin, seller, and user features.",
+    architecture:
+      "Modular architecture with features separated into admin, seller, user, and shared modules; Zustand for state management; reusable UI components, hooks, utilities, and validation schemas using Zod.",
+    performance:
+      "Utilized React Query for efficient server state management, React Hook Form for performant form handling, and Vite for fast development builds.",
+    outcome:
+      "Built a scalable e-commerce platform with distinct admin, seller, and user experiences, featuring robust form validation, efficient data fetching, and modern UI/UX.",
+    tech: [
+      "React",
+      "TypeScript",
+      "VITE",
+      "React Query",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    name: "HRMS - Human Resource Management System",
+    domain: "Human Resource Management",
+    problem:
+      "Organizations needed a comprehensive system to manage employee information, roles and permissions, leave requests, department management, and other HR functions.",
+    solution:
+      "Developed a Human Resource Management System (HRMS) with multi-step forms, role-based access control, employee and department management, authentication hooks, responsive UI components, and backend API integration.",
+    architecture:
+      "React with TypeScript, Redux Toolkit for state management, Tailwind CSS for styling, Tanstack React Query for data fetching, Vite for build tooling, Jest for testing, and Motion for animations.",
+    performance:
+      "Leveraged Redux Toolkit for efficient state updates, Tanstack React Query for optimized data fetching and caching, and Vite for rapid development cycles.",
+    outcome:
+      "Delivered a complete HRM system enabling organizations to efficiently manage employee lifecycles, access controls, time-off requests, and department structures with a responsive interface.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "Tanstack React Query",
+      "Vite",
+      "Jest",
+      "Motion",
+    ],
+  },
 ];
 
 export function ProjectsSection() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [selectedProject]);
+
   return (
     <Section id="projects">
       <div className="space-y-8">
@@ -205,11 +220,12 @@ export function ProjectsSection() {
           </SectionSubcopy>
         </header>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 max-h-[70vh] overflow-y-auto">
           {PROJECTS.map((project, index) => (
             <article
               key={`${project.name}-${index}`}
-              className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-[0_22px_55px_rgba(15,23,42,0.95)] md:p-8"
+              onClick={() => setSelectedProject(project)}
+              className="relative overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-950/80 p-6 shadow-[0_22px_55px_rgba(15,23,42,0.95)] md:p-8 cursor-pointer hover:bg-slate-900/90 transition-colors"
             >
               {/* Decorative background layer */}
               <div className="pointer-events-none absolute inset-0 opacity-60">
@@ -217,57 +233,56 @@ export function ProjectsSection() {
                 <div className="absolute -right-10 top-[-60px] h-40 w-40 rounded-full bg-indigo-500/20 blur-3xl" />
               </div>
 
-              <div className="relative space-y-4">
-                {/* Header */}
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-heading text-2xl font-bold text-white">
+              <div className="relative space-y-3">
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <h3 className="font-heading text-lg font-bold text-white">
                     {project.name}
                   </h3>
                   <Badge>{project.domain}</Badge>
                 </div>
 
-                {/* Content */}
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <h4 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
                       Problem
                     </h4>
-                    <p className="text-slate-200">{project.problem}</p>
+                    <p className="text-sm text-slate-200">{project.problem}</p>
                   </div>
                   <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <h4 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
                       Solution
                     </h4>
-                    <p className="text-slate-200">{project.solution}</p>
+                    <p className="text-sm text-slate-200">{project.solution}</p>
                   </div>
                   <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <h4 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
                       Architecture decisions
                     </h4>
-                    <p className="text-slate-200">{project.architecture}</p>
+                    <p className="text-sm text-slate-200">
+                      {project.architecture}
+                    </p>
                   </div>
                   <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <h4 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
                       Performance &amp; outcomes
                     </h4>
-                    <p className="text-slate-200">{project.performance}</p>
-                    <p className="mt-1 text-slate-300">{project.outcome}</p>
+                    <p className="text-sm text-slate-200">
+                      {project.performance}
+                    </p>
+                    <p className="mt-1 text-sm text-slate-300">
+                      {project.outcome}
+                    </p>
                   </div>
                 </div>
 
                 {/* Footer */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-700/80 pt-5">
-                  <div className="flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-4 border-t border-slate-700/80 pt-5">
+                  <div className="flex flex-wrap justify-center gap-2">
                     {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="inline-flex items-center rounded-full bg-slate-900/70 px-3 py-1 text-xs text-slate-300 ring-1 ring-slate-700/70"
-                      >
-                        {t}
-                      </span>
+                      <TechTag key={t} label={t} />
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 text-slate-400">
+                  <div className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
                     <a
                       href="https://github.com/Oluwakemi-Ojegbile"
                       target="_blank"
@@ -286,6 +301,66 @@ export function ProjectsSection() {
           ))}
         </div>
       </div>
+
+      <Modal open={!!selectedProject} onClose={() => setSelectedProject(null)}>
+        {selectedProject && (
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-heading text-xl font-bold text-white">
+                {selectedProject.name}
+              </h2>
+              <Badge>{selectedProject.domain}</Badge>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <h3 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
+                  Problem
+                </h3>
+                <p className="text-sm text-slate-200">
+                  {selectedProject.problem}
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
+                  Solution
+                </h3>
+                <p className="text-sm text-slate-200">
+                  {selectedProject.solution}
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
+                  Architecture decisions
+                </h3>
+                <p className="text-sm text-slate-200">
+                  {selectedProject.architecture}
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
+                  Performance &amp; outcomes
+                </h3>
+                <p className="text-sm text-slate-200">
+                  {selectedProject.performance}
+                </p>
+                <p className="mt-1 text-sm text-slate-300">
+                  {selectedProject.outcome}
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-1 text-[0.68rem] font-semibold uppercase tracking-wider text-indigo-300">
+                  Tech stack
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tech.map((t) => (
+                    <TechTag key={t} label={t} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </Modal>
     </Section>
   );
 }

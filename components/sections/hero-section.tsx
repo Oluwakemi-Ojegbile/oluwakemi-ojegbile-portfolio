@@ -6,45 +6,40 @@ import { Section } from "@/components/section";
 import { Badge, Button, MetricPill, TechTag } from "@/components/ui/primitives";
 
 const CORE_TECH = [
-  "React",
-  "TypeScript",
-  "Next.js",
-  "Tailwind CSS",
-  "Redux",
-  "Jest",
-  "RTL",
+  "React", "TypeScript", "Next.js", "Tailwind CSS",
+  "Redux", "Jest", "RTL",
 ];
 
 const textVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 40,
+    y: 30,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
+      duration: 0.55,
       ease: "easeOut",
-      staggerChildren: 0.1,
+      staggerChildren: 0.2,
     },
   },
 };
 
 const textItem = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   visible: { opacity: 1, y: 0 },
 };
 
 const portraitVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.9, y: 40 },
+  hidden: { opacity: 0, scale: 0.92, y: 34 },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
     transition: {
       duration: 0.6,
-      ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number], // ✅ fix
+      ease: "easeOut",
     },
   },
 };
@@ -52,7 +47,7 @@ const portraitVariants: Variants = {
 export function HeroSection() {
   return (
     <Section id="hero">
-      <div className="glass-panel relative overflow-hidden px-6 py-8 sm:px-10 sm:py-10 md:px-12 md:py-12">
+      <div className="glass-panel relative overflow-hidden px-5 py-7 sm:px-9 sm:py-9 md:px-11 md:py-10">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute -left-24 top-[-120px] h-64 w-64 rounded-full bg-indigo-500/25 blur-3xl" />
           <div className="absolute -right-10 bottom-[-120px] h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" />
@@ -60,13 +55,13 @@ export function HeroSection() {
           <div className="hero-orbiting-glow" />
         </div>
 
-        <div className="relative grid gap-10 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] md:items-start">
+        <div className="relative grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-start">
           <motion.div
-            className="space-y-6"
+            className="space-y-5"
             variants={textVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.5 }}
           >
             <motion.div variants={textItem}>
               <Badge>Senior Frontend Engineer · Team Lead</Badge>
@@ -74,10 +69,10 @@ export function HeroSection() {
 
             <motion.h1
               variants={textItem}
-              className="font-heading text-3xl leading-tight text-slate-50 sm:text-4xl md:text-[2.6rem] md:leading-[1.1]"
+              className="font-heading text-3xl leading-tight text-slate-50 sm:text-4xl md:text-[2.4rem] md:leading-[1.15]"
             >
-              I design and ship frontend systems that feel fast, trustworthy,
-              and production-ready on day one.
+              I design and ship frontend systems that feel fast,
+              trustworthy, and production-ready on day one.
             </motion.h1>
 
             <motion.p
@@ -110,11 +105,9 @@ export function HeroSection() {
 
             <motion.div
               variants={textItem}
-              className="mt-6 flex flex-wrap items-center gap-3 text-xs text-slate-400"
+              className="mt-5 flex flex-wrap items-center gap-3 text-xs text-slate-400"
             >
-              <span className="font-medium text-slate-300">
-                Frontend core stack:
-              </span>
+              <span className="font-medium text-slate-300">Frontend core stack:</span>
               <div className="flex flex-wrap gap-2">
                 {CORE_TECH.map((tech) => (
                   <TechTag key={tech} label={tech} />
@@ -124,11 +117,11 @@ export function HeroSection() {
           </motion.div>
 
           <motion.aside
-            className="space-y-4 rounded-3xl bg-slate-950/40 p-4 ring-1 ring-slate-800/80 backdrop-blur"
+            className="space-y-3 rounded-3xl bg-slate-950/40 p-4 ring-1 ring-slate-800/80 backdrop-blur"
             variants={portraitVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.6 }}
+            viewport={{ once: true, amount: 0.5 }}
           >
             <motion.div
               className="relative flex justify-center pb-2"
@@ -137,20 +130,20 @@ export function HeroSection() {
             >
               <div className="portrait-glow" />
               <div className="hero-portrait-ring" />
-              <div className="relative h-36 w-36 overflow-hidden rounded-3xl border border-indigo-500/50 bg-slate-900/80 float-slow shadow-[0_20px_50px_rgba(15,23,42,0.85)] sm:h-40 sm:w-40 md:h-44 md:w-44">
-<Image
-  src="https://res.cloudinary.com/dygu2s48r/image/upload/c_fill,h_200,w_200/WhatsApp_Image_2026-03-04_at_15.13.49_c3bw8z.jpg"
-  alt="Portrait of Oluwakemi Ojegbile"
-  fill
-  priority
-  sizes="(min-width: 768px) 176px, 144px"
-  className="object-cover"
-/>
+              <div className="relative h-32 w-32 overflow-hidden rounded-3xl border border-indigo-500/50 bg-slate-900/80 float-slow shadow-[0_20px_50px_rgba(15,23,42,0.85)] sm:h-36 sm:w-36 md:h-40 md:w-40">
+                <Image
+                  src="https://res.cloudinary.com/dygu2s48r/image/upload/c_fill,h_200,w_200/WhatsApp_Image_2026-03-04_at_15.13.49_c3bw8z.jpg"
+                  alt="Portrait of Oluwakemi Ojegbile"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 160px, 128px"
+                  className="object-cover"
+                />
               </div>
             </motion.div>
 
-            <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4 text-xs text-slate-200 shadow-[0_18px_45px_rgba(15,23,42,0.8)]">
-              <p className="mb-2 font-heading text-[0.8rem] font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <div className="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-3 text-xs text-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.8)]">
+              <p className="mb-2 font-heading text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Role fit
               </p>
               <p className="text-sm text-slate-200">
@@ -177,10 +170,8 @@ export function HeroSection() {
             </div>
 
             <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-              <span className="font-medium text-slate-300">
-                Currently open to:
-              </span>
-              <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-emerald-300 ring-1 ring-emerald-400/40">
+              <span className="font-medium text-slate-300">Currently open to:</span>
+              <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-emerald-300 ring-1 ring-emerald-400/40">
                 Remote · Senior / Lead Frontend · All product types
               </span>
             </div>

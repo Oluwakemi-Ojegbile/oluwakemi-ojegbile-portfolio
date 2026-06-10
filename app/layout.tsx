@@ -20,8 +20,7 @@ const bodyFont = Inter({
 
 export const metadata: Metadata = {
   title: "Oluwakemi Ojegbile | Senior Frontend Engineer",
-  description:
-    "Senior Frontend Engineer and Team Lead specializing in React, TypeScript, and high-performing SaaS & Fintech experiences. Based in Lagos, Nigeria and open to global remote roles.",
+  description: "Senior Frontend Engineer and Team Lead specializing in React, TypeScript, and high-performing SaaS & Fintech experiences. Based in Lagos, Nigeria and open to global remote roles.",
   keywords: [
     "Senior Frontend Engineer",
     "React",
@@ -36,15 +35,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://oluwakemiojegbile.com"),
   openGraph: {
     title: "Oluwakemi Ojegbile | Senior Frontend Engineer",
-    description:
-      "Senior Frontend Engineer and Team Lead delivering performant, accessible, and scalable interfaces for global SaaS and Fintech teams.",
+    description: "Senior Frontend Engineer and Team Lead delivering performant, accessible, and scalable interfaces for global SaaS and Fintech teams.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Oluwakemi Ojegbile | Senior Frontend Engineer",
-    description:
-      "React & TypeScript specialist focused on performance, accessibility, and DX for modern product teams.",
+    description: "React & TypeScript specialist focused on performance, accessibility, and DX for modern product teams.",
   },
 };
 

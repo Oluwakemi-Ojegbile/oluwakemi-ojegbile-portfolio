@@ -1,26 +1,18 @@
 "use client";
 
+"use client";
+
 import * as React from "react";
-import { motion, Variants } from "framer-motion";
 import clsx from "clsx";
+import { motion, Variants } from "framer-motion";
 
 const baseVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 0.61, 0.36, 1],
-    },
+    transition: { duration: 0.6, ease: [0.22, 0.61, 0.36, 1] },
   },
-};
-
-type SectionProps = {
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-  as?: React.ElementType;
 };
 
 export function Section({
@@ -28,13 +20,19 @@ export function Section({
   className,
   children,
   as: Tag = "section",
-}: SectionProps) {
+}: {
+  id?: string;
+  className?: string;
+  children: React.ReactNode;
+  as?: React.ElementType;
+}) {
   return (
     <motion.section
       id={id}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ staggerChildren: 0.1 }}
       variants={baseVariants}
       className={clsx("section-padding", className)}
     >
@@ -44,4 +42,3 @@ export function Section({
     </motion.section>
   );
 }
-
