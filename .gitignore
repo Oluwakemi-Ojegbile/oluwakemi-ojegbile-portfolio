@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-public/*.pdf
+# public/*.pdf
 public/oluwakemi-portrait*.png
